@@ -1,0 +1,775 @@
+
+/* ===== BASIC SETTINGS ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7f8;
+    color: #172b36;
+    transition: 0.3s ease;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background: #122630;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #43c59e;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #dce8e8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #43c59e;
+}
+
+button {
+    background: #36b88c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #249c75;
+    transform: translateY(-2px);
+}
+
+#themeToggle {
+    background: #263e48;
+    border: 1px solid #45606a;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+main {
+    width: 86%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+section {
+    margin-bottom: 55px;
+    scroll-margin-top: 100px;
+}
+
+section h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: #172b36;
+}
+
+section h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #172b36;
+}
+
+section p {
+    color: #71818a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* ===== DASHBOARD CARDS ===== */
+
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 14px;
+    border: 1px solid #e5eded;
+    box-shadow: 0 5px 20px rgba(20, 45, 55, 0.05);
+    transition: 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(20, 45, 55, 0.10);
+}
+
+.summary-card h3 {
+    color: #75868d;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.summary-card h2 {
+    color: #239c77;
+    font-size: 27px;
+    margin: 0;
+}
+
+/* ===== EXPENSE FORM ===== */
+
+#add-expense {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(20, 45, 55, 0.05);
+    border: 1px solid #e5eded;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce5e7;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfdfd;
+    color: #263e48;
+}
+
+input:focus, select:focus {
+    border-color: #36b88c;
+    box-shadow: 0 0 0 3px rgba(54,184,140,0.12);
+}
+
+form button {
+    grid-column: 1 / -1;
+    padding: 15px;
+}
+
+/* ===== EXPENSE HISTORY ===== */
+
+#history {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(20, 45, 55, 0.05);
+    border: 1px solid #e5eded;
+}
+
+#history input,
+#history select {
+    width: auto;
+    min-width: 150px;
+    margin: 5px;
+}
+
+#clearSearch {
+    background: #607681;
+}
+
+#expenseList {
+    margin-top: 25px;
+}
+
+/* ===== ANALYTICS ===== */
+
+#analytics {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e5eded;
+    box-shadow: 0 5px 20px rgba(20, 45, 55, 0.05);
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background: #122630;
+    color: #cbd9dc;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ===== DARK MODE ===== */
+
+body.dark-mode {
+    background: #101c23;
+    color: #e8f1f1;
+}
+
+body.dark-mode section h1,
+body.dark-mode section h2 {
+    color: #e8f1f1;
+}
+
+body.dark-mode .summary-card,
+body.dark-mode #add-expense,
+body.dark-mode #history,
+body.dark-mode #analytics {
+    background: #1b2d37;
+    border-color: #30444e;
+}
+
+body.dark-mode .summary-card h3,
+body.dark-mode section p {
+    color: #a8bac1;
+}
+
+body.dark-mode .summary-card h2 {
+    color: #43c59e;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #243943;
+    color: white;
+    border-color: #40545e;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 900px) {
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    section h1 {
+        font-size: 27px;
+    }
+
+    .summary-container {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    #history input,
+    #history select {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* ===== TRANSACTION HISTORY ===== */
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 18px;
+    margin-bottom: 12px;
+    border: 1px solid #e5eded;
+    border-radius: 10px;
+    background: #fbfdfd;
+}
+
+.expense-details h3 {
+    color: #239c77;
+    margin-bottom: 5px;
+}
+
+.expense-details p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.expense-amount {
+    color: #239c77;
+    font-size: 17px;
+}
+
+.expense-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.delete-button {
+    background: #d9534f;
+}
+
+.delete-button:hover {
+    background: #b93632;
+}
+
+/* ===== ANALYTICS BARS ===== */
+
+.analytics-row {
+    margin: 18px 0;
+}
+
+.analytics-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.analytics-track {
+    height: 10px;
+    background: #e5eded;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.analytics-bar {
+    height: 100%;
+    background: #36b88c;
+    border-radius: 20px;
+}
+
+body.dark-mode .expense-item {
+    background: #243943;
+    border-color: #40545e;
+}
+
+body.dark-mode .expense-details h3 {
+    color: #43c59e;
+}
+
+body.dark-mode .analytics-track {
+    background: #40545e;
+}
+
+/* ===== BUDGET MANAGEMENT ===== */
+
+#budget {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e5eded;
+    box-shadow: 0 5px 20px rgba(20, 45, 55, 0.05);
+}
+
+.budget-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.budget-form,
+#budgetDisplay {
+    padding: 25px;
+    border: 1px solid #e5eded;
+    border-radius: 12px;
+    background: #fbfdfd;
+}
+
+.budget-form h3,
+#budgetDisplay h3 {
+    margin-bottom: 20px;
+    color: #239c77;
+}
+
+#budgetForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#budgetDisplay p {
+    margin: 12px 0;
+}
+
+.budget-progress-track {
+    height: 12px;
+    background: #e5eded;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.budget-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #36b88c;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+body.dark-mode #budget {
+    background: #1b2d37;
+    border-color: #30444e;
+}
+
+body.dark-mode .budget-form,
+body.dark-mode #budgetDisplay {
+    background: #243943;
+    border-color: #40545e;
+}
+
+body.dark-mode .budget-form h3,
+body.dark-mode #budgetDisplay h3 {
+    color: #43c59e;
+}
+
+body.dark-mode .budget-progress-track {
+    background: #40545e;
+}
+
+@media (max-width: 600px) {
+    .budget-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* ADVANCED EXPENSE ANALYTICS */
+
+#analyticsSummary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+#analyticsSummary h3,
+#analyticsSummary p {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+#analytics h3 {
+    margin-top: 25px;
+}
+
+.analytics-row {
+    margin: 20px 0;
+}
+
+.analytics-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.analytics-track {
+    width: 100%;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.analytics-bar {
+    height: 100%;
+    background: #4f46e5;
+    border-radius: 10px;
+}
+
+#monthlyComparison p {
+    padding: 12px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 8px;
+}
+
+/* ===== USER LOGIN AND REGISTRATION ===== */
+
+#authSection {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+#authSection h2 {
+    text-align: center;
+    color: #172b36;
+    margin-bottom: 25px;
+}
+
+#authSection h3 {
+    margin: 20px 0 15px;
+    color: #239c77;
+}
+
+#authSection form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#authSection input,
+#authSection button {
+    width: 100%;
+}
+
+#logoutButton {
+    margin-top: 20px;
+    background: #d9534f;
+}
+
+body.dark-mode #authSection {
+    background: #1b2d37;
+}
+
+body.dark-mode #authSection h2 {
+    color: white;
+}
+/* Show login page before entering SpendWise */
+
+body:not(.logged-in) header,
+body:not(.logged-in) main > section:not(#authSection),
+body:not(.logged-in) footer {
+    display: none;
+}
+
+/* Hide login page after successful login */
+
+body.logged-in #authSection {
+    display: none;
+}
+
+/* ===== SEPARATE REGISTER AND LOGIN PAGES ===== */
+
+#registerPage,
+#loginPage {
+    width: 100%;
+}
+
+#registerPage p {
+    text-align: center;
+    margin: 20px 0 10px;
+}
+
+#showLogin {
+    width: 100%;
+}
+
+#loginPage form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#loginPage h2,
+#registerPage h2 {
+    text-align: center;
+}
+
+body.logged-in #logoutButton {
+    margin-top: 0;
+    background: #d9534f;
+}
+
+body.logged-in #logoutButton:hover {
+    background: #b93632;
+}
+/* ===== WELCOME HEADING AND DATE ===== */
+
+.welcome-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#todayDate {
+    font-size: 16px;
+    font-weight: 600;
+    color: #45616e;
+    margin: 0;
+}
+/* ===== BUDGET HISTORY ===== */
+
+.history-container {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.history-container h3 {
+    margin-bottom: 15px;
+}
+
+#historyMonth {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+#viewHistoryBtn {
+    padding: 12px 20px;
+    background: #122630;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#historyDisplay {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f4f7f8;
+    border-radius: 8px;
+}
+
+#historyDisplay p {
+    margin: 10px 0;
+}
+/* ===== YEARLY SPENDING BAR CHART ===== */
+
+#yearlySpendingChart {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.spending-chart-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.spending-chart-month {
+    width: 90px;
+    font-size: 14px;
+}
+
+.spending-chart-track {
+    flex: 1;
+    height: 20px;
+    background: #e5e9eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.spending-chart-bar {
+    height: 100%;
+    background: #287b8e;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.spending-chart-amount {
+    width: 100px;
+    font-size: 13px;
+    text-align: right;
+}
+/* ===== YEARLY CHART DESCRIPTION ===== */
+
+.chart-description {
+    font-size: 13px;
+    color: #64748b;
+    margin: 8px 0 15px;
+}
+
+/* ===== MOBILE RESPONSIVE CHART ===== */
+
+@media (max-width: 600px) {
+
+    .spending-chart-row {
+        gap: 6px;
+    }
+
+    .spending-chart-month {
+        width: 65px;
+        font-size: 12px;
+    }
+
+    .spending-chart-amount {
+        width: 75px;
+        font-size: 11px;
+    }
+
+}
+/* ===== PROFESSIONAL FOOTER ===== */
+
+.app-footer {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+    background: #122630;
+    color: #ffffff;
+}
+
+.app-footer .footer-credit {
+    font-size: 13px;
+    color: #c5d1d6;
+    margin-bottom: 5px;
+}
+
+.app-footer h3 {
+    font-size: 20px;
+    margin: 5px 0;
+    font-weight: 600;
+}
+
+.app-footer .footer-location {
+    font-size: 13px;
+    color: #c5d1d6;
+    margin-bottom: 12px;
+}
+
+.app-footer .footer-copyright {
+    font-size: 12px;
+    color: #aab9c0;
+}
+

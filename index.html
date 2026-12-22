@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Spend<span>Wise.</span></div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#add-expense">Add Expense</a>
+            <a href="#history">History</a>
+            <a href="#analytics">Analytics</a>
+        </nav>
+
+        <button id="themeToggle">☀ / ☾</button>
+        <button type="button" id="logoutButton">Logout</button>
+    </header>
+
+    <main>        
+<section id="authSection">
+
+    <!-- REGISTRATION PAGE -->
+    <div id="registerPage">
+        <h2>Create Your SpendWise Account</h2>
+
+<form id="registerForm">
+
+    <input
+        type="text"
+        id="registerName"
+        placeholder="Enter your full name"
+        required
+    >
+
+    <input
+        type="email"
+        id="registerEmail"
+        placeholder="Enter your Gmail address"
+        required
+    >
+
+    <input
+        type="password"
+        id="registerPassword"
+        placeholder="Create password"
+        required
+    >
+
+    <button type="submit">
+        Register
+    </button>
+
+</form>
+
+
+        <p>Already registered?</p>
+        <button type="button" id="showLogin">Login</button>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" style="display: none;">
+        <h2>Welcome Back to SpendWise</h2>
+
+        <form id="loginForm">
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+</section>
+
+        <section id="dashboard">
+
+    <div class="welcome-heading">
+        <h1>Welcome to SpendWise</h1>
+        <p id="todayDate"></p>
+    </div>
+
+    <p>Track your expenses. Understand your spending. Save smarter.</p>
+
+            <div class="summary-container">
+                <div class="summary-card">
+                    <h3>Today's Expenses</h3>
+                    <h2 id="dailyTotal">₹0.00</h2>
+                </div>
+
+                <div class="summary-card">
+                    <h3>This Week</h3>
+                    <h2 id="weeklyTotal">₹0.00</h2>
+                </div>
+
+                <div class="summary-card">
+                    <h3>This Month</h3>
+                    <h2 id="monthlyTotal">₹0.00</h2>
+                </div>
+
+                <div class="summary-card">
+                    <h3>This Year</h3>
+                    <h2 id="yearlyTotal">₹0.00</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="add-expense">
+            <h2>Add New Expense</h2>
+            <p>Record your daily spending here.</p>
+
+            <form id="expenseForm">
+                <input type="number" id="amount" placeholder="Enter amount (₹)" min="0.01" step="0.01" required>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Education</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="date" id="date" required>
+
+                <input type="text" id="description" placeholder="Enter description">
+
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+
+        <section id="history">
+            <h2>Expense History</h2>
+            <p>Search and view your previous expenses.</p>
+
+            <input type="date" id="searchDate">
+            <select id="searchMonth">
+                <option value="">All Months</option>
+                <option value="0">January</option>
+                <option value="1">February</option>
+                <option value="2">March</option>
+                <option value="3">April</option>
+                <option value="4">May</option>
+                <option value="5">June</option>
+                <option value="6">July</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">October</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+            </select>
+
+            <button type="button" id="searchButton">Search</button>
+            <button type="button" id="clearSearch">Clear Search</button>
+
+            <div id="expenseList"></div>
+        </section>
+        
+<!-- ===== BUDGET MANAGEMENT ===== -->
+
+<section id="budget">
+    <h2>Budget Management</h2>
+    <p>Set your monthly budget and monitor your spending.</p>
+
+    <div class="budget-container">
+
+        <div class="budget-form">
+            <h3>Set Your Monthly Budget</h3>
+
+            <form id="budgetForm">
+
+                <input
+                    type="number"
+                    id="budgetAmount"
+                    placeholder="Enter monthly budget (₹)"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit">Save Monthly Budget</button>
+
+            </form>
+        </div>
+
+        <div id="budgetDisplay">
+            <h3>Your Budget Overview</h3>
+
+            <p id="budgetMonth">Selected Month: Not set</p>
+
+            <div class="budget-summary">
+                <div class="budget-card">
+                    <h4>Daily Budget</h4>
+                    <p id="dailyBudgetDisplay">₹0.00</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>Weekly Budget</h4>
+                    <p id="weeklyBudgetDisplay">₹0.00</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>Monthly Budget</h4>
+                    <p id="monthlyBudgetDisplay">₹0.00</p>
+                </div>
+            </div>
+
+            <p id="budgetSpent">Spent: ₹0.00</p>
+            <p id="budgetRemaining">Remaining: ₹0.00</p>
+
+            <div class="budget-progress-track">
+                <div id="budgetProgress"
+                     class="budget-progress-bar"></div>
+            </div>
+
+            <p id="budgetStatus">Set a monthly budget to get started.</p>
+        </div>
+
+    </div>
+</section>
+<!-- ====================================== -->
+<!-- MODULE 5 - BUDGET HISTORY -->
+<!-- ====================================== -->
+
+<section id="budget-history">
+
+    <h2>Budget History</h2>
+
+    <p>View your previous monthly and yearly budget records.</p>
+
+    <div class="history-container">
+
+        <h3>Select Month and Year</h3>
+
+        <input type="month" id="historyMonth">
+
+        <button type="button" id="viewHistoryBtn">
+            View History
+        </button>
+        <button type="button" id="downloadHistoryMonthBtn">
+    Download Monthly Report
+</button>
+
+        <div id="historyDisplay">
+
+            <h3>Selected Month Summary</h3>
+
+            <p id="historyBudget">Budget: ₹0.00</p>
+
+            <p id="historySpent">Total Spent: ₹0.00</p>
+
+            <p id="historyRemaining">Remaining: ₹0.00</p>
+
+        </div>
+
+    </div>
+    <!-- YEARLY BUDGET SUMMARY -->
+
+<div class="history-container">
+
+    <h3>Yearly Budget Summary</h3>
+
+    <label for="historyYear">Select Year:</label>
+
+    <input type="number" id="historyYear" placeholder="Enter year">
+
+    <button type="button" id="viewYearlyHistoryBtn">
+        View Yearly Summary
+    </button>
+    <button type="button" id="downloadYearlyHistoryBtn">
+    Download Yearly Report
+</button>
+
+    <div id="yearlyHistoryDisplay">
+
+        <h3>Selected Year Summary</h3>
+
+        <p id="yearlyBudget">Total Budget: ₹0.00</p>
+
+        <p id="yearlySpent">Total Spent: ₹0.00</p>
+
+        <p id="yearlyRemaining">Remaining: ₹0.00</p>
+        
+        <h3>Monthly Spending Comparison</h3>
+
+<div id="yearlyMonthlyComparison">
+    <p>Monthly spending will appear here.</p>
+</div>
+
+<h3>Monthly Spending Chart</h3>
+<p class="chart-description">
+    The bars represent your total spending for each month.
+</p>
+<div id="yearlySpendingChart"></div>
+
+<p id="highestSpendingMonth">
+    Highest Spending Month: Not available
+</p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+        
+        <section id="analytics">
+    <h2>Expense Analytics</h2>
+    <p>Understand your spending patterns.</p>
+
+    <div id="analyticsSummary"></div>
+
+    <h3>Category-wise Spending</h3>
+    <div id="analyticsContent"></div>
+
+    <h3>Monthly Expense Comparison</h3>
+    <div id="monthlyComparison"></div>
+</section>
+
+<!-- ===== REPORTS AND DOWNLOADS ===== -->
+
+<section id="reports">
+    <h2>Reports and Downloads</h2>
+    <p>Download and print your expense reports.</p>
+
+    <div class="reports-container">
+        <button type="button" id="downloadCSV">
+            Download All Expenses (CSV)
+        </button>
+
+        <button type="button" id="downloadMonthly">
+            Download Monthly Report
+        </button>
+
+        <button type="button" id="printReport">
+            Print Expense Report
+        </button>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="app-footer">
+    <p class="footer-credit">Designed & Developed by</p>
+    <h3>Preetha M S</h3>
+    <p class="footer-location">Karur, Tamil Nadu</p>
+    <p class="footer-copyright">
+        © 2026 SpendWise. All rights reserved.
+    </p>
+</footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
