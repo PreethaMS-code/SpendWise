@@ -154,54 +154,72 @@ document.getElementById("registerForm")
     }
 });
 
+// ======================================
+// LOGIN
+// ======================================
 
+const loginForm = document.getElementById("loginForm");
+const loginButton = loginForm.querySelector('button[type="submit"]');
 
-// Login
+let isLoggingIn = false;
 
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
+loginForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    // Prevent multiple submissions
+    if (isLoggingIn) {
+        return;
+    }
+
+    isLoggingIn = true;
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
+
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
     const password = document.getElementById("loginPassword").value;
 
     try {
+
         const userCredential = await signInWithEmailAndPassword(
             auth,
             email,
             password
         );
 
-    await reload(userCredential.user);
-await userCredential.user.getIdToken(true);
-
-console.log("Verified status after refresh:",
-    userCredential.user.emailVerified
-);
-
-        console.log(
-    "Login email:", userCredential.user.email,
-    "Email verified:", userCredential.user.emailVerified
-);
-        console.log("Login UID:", userCredential.user.uid);
+        await reload(userCredential.user);
+        await userCredential.user.getIdToken(true);
 
         if (!userCredential.user.emailVerified) {
 
-    await sendEmailVerification(userCredential.user);
+            await sendEmailVerification(userCredential.user);
+            await signOut(auth);
 
-    await signOut(auth);
+            showToast(
+                "A new verification email has been sent. Please open the latest email and verify your account.",
+                "info"
+            );
 
-    showToast("A new verification email has been sent. Please open the latest email and verify your account.", "info");
-
-    return;
-}
+            return;
+        }
 
         showToast("Login successful!", "success");
 
     } catch (error) {
-        showToast(error.message, "error");
-    }
-});
 
+        showToast(error.message, "error");
+
+    } finally {
+
+        isLoggingIn = false;
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
+
+    }
+
+});
 
 // Logout
 // ======================================
