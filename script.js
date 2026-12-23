@@ -61,6 +61,35 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 let isRegistering = false;
 const db = getFirestore(app);
+// ======================================
+// SPENDWISE TOAST NOTIFICATION FUNCTION
+// ======================================
+
+function showToast(message, type = "info") {
+
+    let container = document.querySelector(".toast-container");
+
+    if (!container) {
+        container = document.createElement("div");
+        container.className = "toast-container";
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement("div");
+
+    toast.className = "toast " + type;
+    toast.textContent = message;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+
+        if (container.children.length === 0) {
+            container.remove();
+        }
+    }, 3500);
+}
 
 // ======================================
 // USER AUTHENTICATION
@@ -90,12 +119,13 @@ document.getElementById("registerForm")
     const password = document.getElementById("registerPassword").value;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert("Please enter a valid email address.");
+        showToast("Please enter a valid email address.", "error");
         return;
     }
 
     try {
         isRegistering = true;
+
         const userCredential = await createUserWithEmailAndPassword(
             auth,
             email,
@@ -111,14 +141,15 @@ document.getElementById("registerForm")
         await signOut(auth);
         isRegistering = false;
 
-        alert("Verification email sent! Please check your inbox and verify your email before logging in.");
+        showToast("Verification email sent! Please check your inbox and verify your email before logging in.", "info");
 
     } catch (error) {
         isRegistering = false;
+
         if (error.code === "auth/email-already-in-use") {
-            alert("This email is already registered. Please log in.");
+            showToast("This email is already registered. Please log in.", "error");
         } else {
-            alert(error.message);
+            showToast(error.message, "error");
         }
     }
 });
@@ -159,15 +190,15 @@ console.log("Verified status after refresh:",
 
     await signOut(auth);
 
-    alert("A new verification email has been sent. Please open the latest email and verify your account.");
+    showToast("A new verification email has been sent. Please open the latest email and verify your account.", "info");
 
     return;
 }
 
-        alert("Login successful!");
+        showToast("Login successful!", "success");
 
     } catch (error) {
-        alert(error.message);
+        showToast(error.message, "error");
     }
 });
 
@@ -190,7 +221,7 @@ document.getElementById("logoutButton").addEventListener("click", async function
     );
 
     if (!verify) {
-        alert("Logout cancelled.");
+        showToast("Logout cancelled.", "info");
         return;
     }
 
@@ -277,15 +308,16 @@ for (const budgetDoc of budgetsSnapshot.docs) {
 );
         await signOut(auth);
 
-        alert(
-            preserveData
-                ? "Your data has been preserved successfully!"
-                : "Your data has been deleted successfully!"
-        );
+        showToast(
+    preserveData
+        ? "Your data has been preserved successfully!"
+        : "Your data has been deleted successfully!",
+    "success"
+);
 
     } catch (error) {
         console.error("Logout error:", error);
-        alert("Something went wrong. Please try again.");
+        showToast("Something went wrong. Please try again.", "error");
     }
 
 });
@@ -307,18 +339,20 @@ console.log("Auth listener verified:", user.emailVerified);
         if (!user.emailVerified) {
             await signOut(auth);
             document.body.classList.remove("logged-in");
-            alert("Please verify your email before accessing SpendWise.");
+            showToast("Please verify your email before accessing SpendWise.", "warning");
             return;
         }
 
         console.log("Firebase User ID:", user.uid);
         document.body.classList.add("logged-in");
+        document.getElementById("userGreeting").textContent =
+    "Hello, " + (user.displayName || "User") + "!";
 
         try {
             await loadUserData(user);
         } catch (error) {
             console.error("Error loading user data:", error);
-            alert("Unable to load your data. Please try again.");
+            showToast("Unable to load your data. Please try again.", "error");
         }
 
     } else {
@@ -461,7 +495,7 @@ expenseForm.addEventListener("submit", async function(event) {
     const description = descriptionInput.value.trim();
 
     if (!Number.isFinite(amount) || amount <= 0 || !category || !date) {
-        alert("Please enter a valid amount, category and date.");
+        showToast("Please enter a valid amount, category and date.", "error");
         return;
     }
 
@@ -486,7 +520,7 @@ try {
 } catch (error) {
     console.error("Error saving expense:", error);
     expenses = expenses.filter(e => e.id !== expense.id);
-    alert("Unable to save expense. Please try again.");
+    showToast("Unable to save expense. Please try again.", "error");
     return;
 }
     updateDashboard();
@@ -497,7 +531,7 @@ try {
     expenseForm.reset();
     dateInput.value = getToday();
 
-    alert("Expense added successfully!");
+    showToast("Expense added successfully!", "success");
 });
 
 // ======================================
@@ -576,7 +610,7 @@ async function editExpense(id) {
     const amount = Number(newAmount);
 
     if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid positive amount.");
+        showToast("Please enter a valid positive amount.", "error");
         return;
     }
 
@@ -596,7 +630,7 @@ async function editExpense(id) {
     );
 
     if (!category) {
-        alert("Please enter one of the available categories.");
+        showToast("Please enter one of the available categories.", "error");
         return;
     }
 
@@ -607,7 +641,7 @@ async function editExpense(id) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate) ||
         !Number.isFinite(parseDate(newDate).getTime()) ||
         getDateString(parseDate(newDate)) !== newDate) {
-        alert("Please enter a valid date in YYYY-MM-DD format.");
+        showToast("Please enter a valid date in YYYY-MM-DD format.", "error");
         return;
     }
 
@@ -635,11 +669,11 @@ async function editExpense(id) {
 
 } catch (error) {
     console.error("Error updating expense:", error);
-    alert("Unable to update expense. Please try again.");
+    showToast("Unable to update expense. Please try again.", "error");
     return;
 }
 
-    alert("Expense updated successfully!");
+    showToast("Expense updated successfully!", "success");
 }
 
 function getDateString(date) {
@@ -674,11 +708,11 @@ async function deleteExpense(id) {
 
 } catch (error) {
     console.error("Error deleting expense:", error);
-    alert("Unable to delete expense. Please try again.");
+    showToast("Unable to delete expense. Please try again.", "error");
     return;
 }
 
-    alert("Expense deleted successfully!");
+    showToast("Expense deleted successfully!", "success");
 }
 
 // ======================================
@@ -1006,7 +1040,7 @@ budgets = budgetHistory.find(
         statusSnapshot.exists() &&
         statusSnapshot.data().preservationDeclined === true
     ) {
-        alert("Your previous data is not available because you chose not to preserve it.");
+        showToast("Your previous data is not available because you chose not to preserve it.", "warning");
 
         await setDoc(statusRef, {
             preservationDeclined: false
@@ -1121,7 +1155,7 @@ viewHistoryBtn.addEventListener("click", function() {
     const selectedMonth = historyMonth.value;
 
     if (!selectedMonth) {
-        alert("Please select a month and year.");
+        showToast("Please select a month and year.", "warning");
         return;
     }
 
@@ -1169,7 +1203,7 @@ viewYearlyHistoryBtn.addEventListener("click", function() {
     const selectedYear = historyYear.value;
 
     if (!selectedYear) {
-        alert("Please enter a year.");
+        showToast("Please enter a year.", "warning");
         return;
     }
 
@@ -1302,7 +1336,7 @@ budgetForm.addEventListener("submit", async function(event) {
     const amount = Number(budgetAmount.value);
 
     if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid monthly budget.");
+        showToast("Please enter a valid monthly budget.", "error");
         return;
     }
 
@@ -1341,7 +1375,7 @@ budgetForm.addEventListener("submit", async function(event) {
         const user = auth.currentUser;
 
         if (!user) {
-            alert("Please log in first.");
+            showToast("Please log in first.", "warning");
             return;
         }
 
@@ -1368,13 +1402,13 @@ budgetForm.addEventListener("submit", async function(event) {
 
         budgetForm.reset();
 
-        alert("Monthly budget saved successfully!");
+        showToast("Monthly budget saved successfully!", "success");
 
     } catch (error) {
 
         console.error("Error saving budget:", error);
 
-        alert("Unable to save budget. Please try again.");
+        showToast("Unable to save budget. Please try again.", "error");
     }
 
 });
@@ -1387,7 +1421,7 @@ budgetForm.addEventListener("submit", async function(event) {
 function downloadExpensesCSV(expenseData, fileName) {
 
     if (expenseData.length === 0) {
-        alert("No expenses available to download.");
+        showToast("No expenses available to download.", "info");
         return;
     }
 
@@ -1427,7 +1461,7 @@ downloadHistoryMonthBtn.addEventListener("click", function() {
     const selectedMonth = historyMonth.value;
 
     if (!selectedMonth) {
-        alert("Please select a month and year first.");
+        showToast("Please select a month and year first.", "warning");
         return;
     }
 
@@ -1449,7 +1483,7 @@ downloadYearlyHistoryBtn.addEventListener("click", function() {
     const selectedYear = historyYear.value.trim();
 
     if (!/^\d{4}$/.test(selectedYear)) {
-        alert("Please enter a valid year first.");
+        showToast("Please enter a valid year first.", "warning");
         return;
     }
 
@@ -1497,7 +1531,7 @@ document.getElementById("printReport")
     .addEventListener("click", function() {
 
         if (expenses.length === 0) {
-            alert("No expenses available to print.");
+            showToast("No expenses available to print.", "info");
             return;
         }
 
